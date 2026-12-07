@@ -313,6 +313,390 @@ ul {
   margin-top: 0.75rem;
 }
 
+/* ---------- Cards & layout ---------- */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r);
+  padding: 1.25rem;
+}
+
+.card-title {
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.layout {
+  display: grid;
+  gap: 1.25rem;
+  align-items: start;
+}
+
+.stack {
+  display: grid;
+  gap: 1.25rem;
+  min-width: 0;
+}
+
+@media (min-width: 900px) {
+  .layout {
+    grid-template-columns: 300px 1fr;
+  }
+
+  .profile {
+    position: sticky;
+    top: 1.25rem;
+  }
+}
+
+.btn-outline {
+  width: 100%;
+  min-height: 42px;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+}
+
+.btn-outline:hover {
+  border-color: var(--accent);
+}
+
+.dot {
+  display: inline-block;
+  flex: none;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+}
+
+.muted {
+  color: var(--muted);
+  font-style: italic;
+}
+
+/* ---------- Profile ---------- */
+.profile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 0.6rem;
+}
+
+.avatar {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  border: 3px solid var(--border);
+  background: var(--surface-2);
+}
+
+.profile-name {
+  font-size: 1.35rem;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+
+.profile-login {
+  font-family: var(--mono);
+  font-size: 0.9rem;
+  color: var(--accent);
+}
+
+.profile-login:hover {
+  text-decoration: underline;
+}
+
+.profile-bio {
+  color: var(--muted);
+  font-size: 0.95rem;
+  overflow-wrap: anywhere;
+}
+
+.profile-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  width: 100%;
+  margin-block: 0.5rem;
+  padding-block: 0.75rem;
+  border-block: 1px solid var(--border);
+}
+
+.profile-stats li {
+  display: flex;
+  flex-direction: column;
+}
+
+.profile-stats strong {
+  font-size: 1.15rem;
+}
+
+.profile-stats span {
+  font-size: 0.75rem;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.profile-meta {
+  display: grid;
+  gap: 0.45rem;
+  width: 100%;
+  margin-bottom: 0.5rem;
+  text-align: left;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+.profile-meta li {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-width: 0;
+}
+
+.profile-meta svg {
+  flex: none;
+}
+
+.profile-meta a {
+  color: var(--text);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.profile-meta a:hover {
+  color: var(--accent);
+}
+
+/* ---------- Languages ---------- */
+.lang-bar {
+  display: flex;
+  height: 10px;
+  margin-block: 0.9rem;
+  overflow: hidden;
+  border-radius: var(--r-pill);
+  background: var(--surface-2);
+}
+
+.lang-bar span + span {
+  border-left: 2px solid var(--surface);
+}
+
+.lang-list {
+  display: grid;
+  gap: 0.45rem;
+  font-size: 0.9rem;
+}
+
+@media (min-width: 560px) {
+  .lang-list {
+    grid-template-columns: 1fr 1fr;
+    column-gap: 1.5rem;
+  }
+}
+
+.lang-list li {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.lang-name {
+  font-weight: 600;
+}
+
+.lang-pct {
+  color: var(--muted);
+}
+
+.lang-count {
+  margin-left: auto;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+/* ---------- Repositories ---------- */
+.repos {
+  display: grid;
+  gap: 0.9rem;
+  min-width: 0;
+}
+
+.repos-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.repo-count {
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.repo-controls {
+  display: grid;
+  gap: 0.75rem;
+}
+
+@media (min-width: 640px) {
+  .repo-controls {
+    grid-template-columns: 1fr auto auto;
+  }
+}
+
+.control {
+  display: grid;
+  gap: 0.3rem;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.control input,
+.control select {
+  min-height: 42px;
+  width: 100%;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: var(--r-sm);
+  background: var(--surface);
+  color: var(--text);
+  font-size: 0.95rem;
+}
+
+.control input:focus,
+.control select:focus {
+  outline: 0;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(52, 211, 153, 0.2);
+}
+
+.repo-list {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.repo {
+  display: grid;
+  gap: 0.45rem;
+  min-width: 0;
+  transition: border-color 0.2s, transform 0.2s;
+}
+
+.repo:hover {
+  border-color: #3b4558;
+}
+
+.repo-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.repo-name {
+  font-weight: 700;
+  color: var(--accent-2);
+  overflow-wrap: anywhere;
+}
+
+.repo-name:hover {
+  text-decoration: underline;
+}
+
+.badge {
+  padding: 0.05rem 0.55rem;
+  border: 1px solid var(--border);
+  border-radius: var(--r-pill);
+  font-size: 0.72rem;
+  color: var(--muted);
+}
+
+.repo-desc {
+  font-size: 0.92rem;
+  overflow-wrap: anywhere;
+}
+
+.repo-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.1rem;
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+
+.repo-meta li {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+/* ---------- States (error / empty) ---------- */
+.state {
+  display: grid;
+  justify-items: center;
+  gap: 0.6rem;
+  max-width: 520px;
+  margin-inline: auto;
+  padding-block: 2rem;
+  text-align: center;
+}
+
+.state p {
+  color: var(--muted);
+}
+
+.state-emoji {
+  font-size: 2.2rem;
+}
+
+.state-not_found,
+.state-server,
+.state-network {
+  border-color: rgba(248, 113, 113, 0.35);
+}
+
+.state-rate_limit {
+  border-color: rgba(251, 191, 36, 0.4);
+}
+
+/* ---------- Skeleton ---------- */
+.sk {
+  display: block;
+  border-radius: var(--r-sm);
+  background: linear-gradient(90deg, var(--surface-2) 0%, #262f3f 50%, var(--surface-2) 100%);
+  background-size: 200% 100%;
+  animation: shimmer 1.2s ease-in-out infinite;
+}
+
+.sk-avatar {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  margin: 0 auto 0.5rem;
+}
+
+.sk-line {
+  height: 0.9rem;
+  margin-block: 0.45rem;
+}
+
+.profile .sk-line {
+  margin-inline: auto;
+}
+
+@keyframes shimmer {
+  from {
+    background-position: 200% 0;
+  }
+
+  to {
+    background-position: -200% 0;
+  }
+}
+
 /* ---------- Footer ---------- */
 .footer {
   border-top: 1px solid var(--border);
