@@ -16,7 +16,8 @@ const results = document.getElementById('results');
 const recentBox = document.getElementById('recent');
 const recentList = document.getElementById('recent-list');
 const recentClear = document.getElementById('recent-clear');
-const welcomeTemplate = document.getElementById('welcome').cloneNode(true);
+const status = document.getElementById('status'); // short screen-reader announcements
+const welcomeTemplate =document.getElementById('welcome').cloneNode(true);
 const baseTitle = document.title;
 
 let latestRequest = 0;
@@ -58,6 +59,7 @@ function showWelcome() {
   input.value = '';
   hint.textContent = '';
   document.title = baseTitle;
+  status.textContent = '';
   results.setAttribute('aria-busy', 'false');
   results.replaceChildren(welcomeTemplate.cloneNode(true));
 }
@@ -86,16 +88,19 @@ async function search(rawName, { updateUrl = true } = {}) {
   input.value = username;
   setBusy(true);
   renderSkeleton(results);
+  status.textContent = `Loading ${username}…`;
 
   try {
     const [user, repos] = await Promise.all([client.getUser(username), client.getRepos(username)]);
     if (requestId !== latestRequest) return; // a newer search started meanwhile
     renderResult(results, { user, repos });
+    status.textContent = `Loaded ${user.login}: ${repos.length} ${repos.length === 1 ? 'repository' : 'repositories'}.`;
     document.title = `${user.login} · DevLens`;
     renderRecent(recent.add(user.login));
     if (updateUrl) setUrlUser(user.login);
   } catch (err) {
     if (requestId !== latestRequest) return;
+    status.textContent = ''; // the error card itself has role="alert"
     renderError(results, err, { username, onRetry: () => search(username, { updateUrl }) });
   } finally {
     if (requestId === latestRequest) setBusy(false);
