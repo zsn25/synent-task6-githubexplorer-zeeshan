@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>DevLens — GitHub Profile Explorer</title>
+  <meta name="description" content="Search any GitHub user to explore their profile, repositories and top languages." />
+  <meta name="theme-color" content="#0d1117" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%2334d399'/%3E%3Ccircle cx='14' cy='14' r='6' stroke='%230d1117' stroke-width='3' fill='none'/%3E%3Cpath d='M19 19l6 6' stroke='%230d1117' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+  <script type="module" src="js/app.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="./" class="brand" aria-label="DevLens home">
+        <svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true">
+          <rect width="32" height="32" rx="9" fill="#34d399" />
+          <circle cx="14" cy="14" r="6" stroke="#0d1117" stroke-width="3" fill="none" />
+          <path d="M19 19l6 6" stroke="#0d1117" stroke-width="3" stroke-linecap="round" />
+        </svg>
+        <span>DevLens</span>
+      </a>
+      <a class="topbar-link" href="https://docs.github.com/en/rest" target="_blank" rel="noopener">Powered by GitHub API</a>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="search-hero" aria-labelledby="search-title">
+      <h1 id="search-title">Explore any <span class="accent">GitHub</span> developer</h1>
+      <p class="lead">Search a username to see their profile, repositories and favourite languages.</p>
+
+      <form id="search-form" class="search-form" novalidate autocomplete="off" role="search">
+        <label for="username" class="visually-hidden">GitHub username</label>
+        <div class="search-field">
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+          <input id="username" name="username" type="text" placeholder="e.g. torvalds" spellcheck="false" autocapitalize="off" maxlength="39" aria-describedby="form-hint" />
+        </div>
+        <button id="search-btn" class="btn btn-primary" type="submit">Search</button>
+      </form>
+      <p id="form-hint" class="form-hint" aria-live="polite"></p>
+
+      <div id="recent" class="recent" hidden>
+        <span class="recent-label">Recent:</span>
+        <ul id="recent-list" class="recent-list"></ul>
+        <button id="recent-clear" class="link-btn" type="button">Clear</button>
+      </div>
+    </section>
+
+    <section id="results" class="results" aria-live="polite" aria-busy="false">
+      <div id="welcome" class="welcome">
+        <p>Try one of these:</p>
+        <div class="suggestions">
+          <button type="button" class="chip" data-user="torvalds">torvalds</button>
+          <button type="button" class="chip" data-user="gaearon">gaearon</button>
+          <button type="button" class="chip" data-user="sindresorhus">sindresorhus</button>
+          <button type="button" class="chip" data-user="octocat">octocat</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p>Built by Zeeshan Anjum · Synent Technologies Web Development Internship · Task 6</p>
+    </div>
+  </footer>
+</body>
+</html>
