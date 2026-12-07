@@ -3,7 +3,7 @@
 > **Synent Technologies Web Development Internship · Task 6 (Intermediate level: API integration)**
 > Search any GitHub username to explore their profile, repositories and top languages. It uses live data from the GitHub REST API, fetched with plain JavaScript.
 
-**🔗 Live demo:** _coming soon (Vercel)_ · Try it with a link like `?user=torvalds`
+**🔗 Live demo:** https://synent-task6-githubexplorer-zeeshan.vercel.app · Try a shareable link: [?user=torvalds](https://synent-task6-githubexplorer-zeeshan.vercel.app/?user=torvalds)
 
 ![DevLens desktop view](screenshots/desktop.png)
 
